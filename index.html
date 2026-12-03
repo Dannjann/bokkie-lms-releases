@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download Bokkie</title>
+<meta name="description" content="Download Bokkie, the lending management system for TLS Palay &amp; Corn Buying Station.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+
+<h1>Bokkie</h1>
+<p class="lede">
+    The lending system for TLS Palay &amp; Corn Buying Station. This page is for
+    the person installing it on the station&rsquo;s computer.
+</p>
+
+<!-- A plain link, deliberately. GitHub redirects this to the newest published
+     release, so the button works with JavaScript switched off and needs no
+     editing when a release is cut. -->
+<a class="download" id="download" href="https://github.com/Dannjann/bokkie-lms-releases/releases/latest/download/BokkieSetup.exe">
+    Download Bokkie for Windows
+    <small>A step-by-step installer. Windows 10 or later, 64-bit.</small>
+</a>
+<p class="meta" id="meta">
+    Version <span id="version">— see latest.json</span> ·
+    Program SHA-256 <span id="sha256">— see latest.json</span>
+</p>
+
+<!-- Shown only when GitHub says, definitively, that no release has been
+     published yet. A release is checked on Windows as a draft before anybody
+     can download it, and during that window the button above would 404. -->
+<div class="warning" id="unreleased" hidden>
+    <h2>There is no public release yet</h2>
+    <p>
+        The first release is built and signed, and is being checked on Windows
+        before it is published. The download button will work as soon as that
+        finishes &mdash; there is nothing to do here but come back.
+    </p>
+    <p>
+        If you need it today, ask the developer for the release folder on a USB
+        stick.
+    </p>
+</div>
+
+<div class="warning">
+    <h2>Windows will warn you about this file</h2>
+    <p>
+        When you run it you will see a blue box saying
+        <strong>&ldquo;Windows protected your PC&rdquo;</strong>. This is expected.
+        It appears because the file is not signed by a certificate this project
+        has paid for &mdash; not because anything is wrong with it.
+    </p>
+    <ol>
+        <li>Click <strong>More info</strong>.</li>
+        <li>Click <strong>Run anyway</strong>.</li>
+    </ol>
+    <p>
+        If you would rather check the program than take that on trust, the
+        SHA-256 above is published inside the signed
+        <a href="https://github.com/Dannjann/bokkie-lms-releases/releases/latest/download/latest.json">latest.json</a>
+        and is the hash of the program the installer puts in place. After
+        installing, in PowerShell:
+        <code>Get-FileHash "C:\Program Files\Bokkie\bokkie.exe"</code>
+    </p>
+</div>
+
+<h2>What happens when you run it</h2>
+<ol>
+    <li>Approve the administrator prompt. The Bokkie Setup wizard opens.</li>
+    <li>Click <strong>Next</strong>. On <strong>Choose components</strong>
+        leave it on <strong>Station computer</strong>.</li>
+    <li>Click <strong>Next</strong> and <strong>Install</strong>, then
+        <strong>Finish</strong> with <strong>Open Bokkie now</strong> ticked.</li>
+    <li>The Bokkie window opens. When it says <strong>Bokkie is running</strong>
+        in green, the counter computers can use it at the address it shows.</li>
+</ol>
+<p>
+    That window is the station&rsquo;s switch. It shows the address for the
+    counter computers and when Bokkie last backed up, and has an
+    <strong>Open Bokkie in browser</strong> button, a <strong>Run a
+    check</strong> button that explains what is wrong when something is, and a
+    <strong>Stop Bokkie</strong> button. Afterwards, open it from the Start
+    menu or the desktop icon.
+</p>
+<div class="warning">
+    <h2>Bokkie runs only while that window is open</h2>
+    <p>
+        Closing the window stops Bokkie, and the counter computers lose it
+        until somebody opens it again. Nothing is deleted &mdash; a backup is
+        taken on the way out.
+    </p>
+    <p>
+        <strong>It does not start by itself.</strong> After a power cut, a
+        restart, or a Windows update, somebody has to open it again. That is
+        deliberate: Bokkie is open when a person has opened it and at no other
+        time.
+    </p>
+</div>
+<h2>Upgrading a computer that had an older Bokkie</h2>
+<p>
+    Close the Bokkie window if it is open, then run the new installer exactly as
+    for a first install. Your records stay where they are.
+</p>
+<p>
+    If the older version had been installed as a Windows service, the installer
+    removes that service &mdash; it is what used to start the station on its
+    own, which this version deliberately does not do &mdash; and gives the
+    people who use this computer access to the records it left behind.
+</p>
+
+<h2>On the counter computers</h2>
+<p>
+    Run the same file on each counter PC and, on <strong>Choose
+    components</strong>, pick <strong>Counter PC</strong>. Type the address the
+    Bokkie window on the station shows. That puts an icon on the desktop that
+    opens Bokkie, and installs nothing else.
+</p>
+
+<h2>If the station has no internet</h2>
+<p>
+    Everything above needs a connection once, to download one file. If the
+    station has none, download it on a computer that does and copy it across on
+    a USB stick:
+</p>
+<div class="card">
+    <h3>BokkieSetup.exe</h3>
+    <p>
+        The same one file. Copy it to the host computer and run it &mdash; the
+        program is inside it, and it needs no connection.
+    </p>
+</div>
+<p>
+    <a href="https://github.com/Dannjann/bokkie-lms-releases/releases/latest">All files in the current release</a>
+</p>
+
+<h2>On a Mac</h2>
+<p>
+    <a href="https://github.com/Dannjann/bokkie-lms-releases/releases/latest/download/Bokkie.dmg"><strong>Download Bokkie for Mac</strong></a>
+    &mdash; macOS 11 or later, Apple silicon or Intel.
+</p>
+<ol>
+    <li>Open <code>Bokkie.dmg</code> and drag <strong>Bokkie</strong> onto
+        <strong>Applications</strong>.</li>
+    <li>Open Bokkie from Applications. The first time, macOS says it cannot
+        check the app for malicious software, because it is not notarised by
+        Apple. Open <strong>System Settings &gt; Privacy &amp; Security</strong>,
+        scroll down and click <strong>Open Anyway</strong>.</li>
+    <li>The Bokkie window is the same as on Windows: it shows whether Bokkie is
+        running and the address for the other computers, and closing it stops
+        Bokkie.</li>
+</ol>
+
+<h2>Other computers</h2>
+<table>
+    <tr><th>Mac, Apple silicon</th><td><code>bokkie-mac-arm64</code></td></tr>
+    <tr><th>Mac, Intel</th><td><code>bokkie-mac-amd64</code></td></tr>
+    <tr><th>Linux, 64-bit</th><td><code>bokkie-linux-amd64</code></td></tr>
+    <tr><th>Linux, ARM</th><td><code>bokkie-linux-arm64</code></td></tr>
+</table>
+<p>
+    To run Bokkie as a background service instead &mdash; on Linux, or on a Mac
+    that should serve with nobody logged in &mdash; download the release folder
+    and double-click <code>Install Bokkie.command</code>, or run
+    <code>bokkie install</code> with administrator rights.
+</p>
+
+<footer>
+    <p>
+        Something not working? The
+        <a href="https://github.com/Dannjann/bokkie-lms-releases/blob/main/runbook.md">runbook</a>
+        covers starting, stopping, backups and restoring. If it does not match
+        what you see on screen, stop and call the developer rather than
+        improvising.
+    </p>
+</footer>
+
+</main>
+
+<script>
+// Fills in the version and hash.
+//
+// The page is correct without any of this: both values are published inside
+// latest.json, which the text above points at by name, and the download button
+// is a plain link. Nothing here is load-bearing.
+//
+// Two sources because they fail differently. latest.json carries both values
+// but is a release asset, and whether a browser is allowed to read one
+// cross-origin is not ours to promise. The API always allows it and always has
+// the tag, but knows nothing about checksums — so it fills in the version when
+// the first source is unreachable, and the hash keeps saying where to look.
+(function () {
+    var REPO = 'Dannjann/bokkie-lms-releases';
+    var set = function (id, value) {
+        if (value) document.getElementById(id).textContent = value;
+    };
+
+    fetch('https://github.com/' + REPO + '/releases/latest/download/latest.json')
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+        .then(function (m) {
+            set('version', m.version);
+            var win = (m.artifacts || []).filter(function (a) { return a.platform === 'windows/amd64'; })[0];
+            if (win) set('sha256', win.sha256);
+        })
+        .catch(function () {
+            return fetch('https://api.github.com/repos/' + REPO + '/releases/latest')
+                .then(function (r) {
+                    // 404 here is not a failure to reach GitHub — it is GitHub
+                    // saying there is no published release. Drafts are
+                    // invisible to it, which is the whole point of releasing as
+                    // one, and it is the only answer that justifies taking the
+                    // button away.
+                    if (r.status === 404) {
+                        document.getElementById('download').hidden = true;
+                        document.getElementById('meta').hidden = true;
+                        document.getElementById('unreleased').hidden = false;
+                        return;
+                    }
+                    return r.ok ? r.json().then(function (release) { set('version', release.tag_name); })
+                                : Promise.reject(r.status);
+                });
+        })
+        .catch(function () {
+            // Could not reach GitHub at all. The button stays: a reader on a
+            // bad connection is not told the project has no release.
+        });
+})();
+</script>
+
+</body>
+</html>
